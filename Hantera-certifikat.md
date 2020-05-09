@@ -16,12 +16,12 @@ Det behövs en CSR med privat nyckel för att skapa ett certifikat för Swish Ha
 
 Skriv raden nedan och tryck enter:
 
-`openssl.exe genrsa -out mysite.key 2048`
+`openssl.exe genrsa -out swish.key 4096`
 
 ### Skapa en CSR
-Skriv raden nedan och tryck enter och fyll i uppgifterna som behövs, se nedanf vad jag fyllt i:
+Skriv raden nedan och tryck enter och fyll i uppgifterna som behövs, se nedanför vad jag fyllt i:
 
-`openssl.exe req -new -key mysite.key -out mysite.csr -config openssl.cfg`
+`openssl.exe req -new -sha256 -key swish.key -out swish.csr`
 
     `Country Name (2 letter code) [AU]: SE `
     `State or Province Name (full name) [Some-State]: Nyköping `
@@ -30,37 +30,32 @@ Skriv raden nedan och tryck enter och fyll i uppgifterna som behövs, se nedanf 
     `Organizational Unit Name (eg, section) []: IT `
     `Common Name (e.g. server FQDN or YOUR name) []: www.somedomain.se `
     `Email Address []: info@somedomain.se `
-    `A challenge password []: swish `
+    `A challenge password []:  `
     `An optional company name []:`
 
-## Ladda upp CSR till Swish/Bankgirot
-Starta en webbläsare och surfa till: https://getswishcert.bankgirot.se
+Sätt inget lösenord.
 
-För att logga in krävs ett avtal för Swish Handel samt Bank-ID.
+## Ladda upp CSR till GetSwish AB
 
-Fyll i Personal number, Organisation number samt Swish number och logga in med Continue.
+Starta en webbläsare och surfa till: https://portal.swish.nu
 
-### Ladda up och få fram publika nyckeln av Swish
+### Logga in
 
-* Klicka på fliken New Certificate
-* Klistra in CSR i fältet Paste CSR
-* Markera PEM
-* Välj BIC (i regel finns endast ett val)
-* Klicka på Generate
+För att logga in krävs ett avtal för Swish Handel samt Bank-ID med din bank.
 
-### Spara publika nyckeln du fått av Swish
+Fyll i ditt personnummer, organisationsnummer och swish nummer och logga in.
 
-* Öppna Notepad/Anteckingar
-* Det är mycket text i textrutan (totalt fyra certifikat). Allt måste kopieras. Kopiera så här: Ställ markören i textrutan och markera allt med CTRL+A, kopiera allt med CTRL+C, klistra in allt i Notepad (som måste vara tom) med CTRL+V.
-* Spara till sist texten i Notepad med filnamnet ”mysite-swish.pem” (Obs, för att filnamnet ska bli korrekt i Notepad behövs citationstecknen runt filnamnet.)
-* Stäng Notepad
-* Det är kort timeout på Swish sida för certifikat. Om utloggning sker är det bara att logga in igen och välja Download i listan över certifikat för att få fram textrutan ovan igen.
+### Följ instruktionerna i portalen för att ladda up privata nyckeln och ladda ner publika nyckeln av Swish
 
-## Skapa en PFX-fil
+Du kommer få ladda up din privata nyckel swish.csr till deras portal och generera en publik nyckel som laddas ner som en .pem fil.
 
-Med hjälp av mysite-swish.pem, mysite.key samt lösenordet (swish) kan en PFX-fil skapas, skriv kommandot nedan i din Kommandotolk fönster och det genereras en .PFX fil i samma mapp:
+Spara .pem filen i samma mapp som dina övriga filer.
 
-`openssl pkcs12 -export -out mysite.pfx -inkey mysite.key -in mysite-swish.pem`
+## Skapa en .p12-fil
+
+Med hjälp av den publika nyckeln (.pem filen), swish.key samt lösenordet (swish) kan en p12-fil skapas, skriv kommandot nedan i din kommandotolk fönster och det genereras en .p12 fil i samma mapp:
+
+`openssl pkcs12 -export -in swish.pem -inkey swish.key -out swish.p12`
 
 ## Använda certifikatet
 
