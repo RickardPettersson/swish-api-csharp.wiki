@@ -1,6 +1,6 @@
 # Hantera certifikat
 
-För att kommunicera med GetSwish AB´s API för Swish för handel krävs det ett registrerat certifikat hos GetSwish AB och detta ska vi försöka med denna guide att berätta hur du gör om du sitter i Windows.
+För att kommunicera med GetSwish AB´s API för Swish för handel krävs det ett registrerat certifikat hos GetSwish AB och detta ska vi försöka med denna guide att berätta hur du gör om du sitter i Windows. Observera att GetSwish AB´s egna guide inne på certifikathanterings portalen fungerar inte när du vill skapa en .p12 fil som används i C#, deras egna guide visar hur man skapar en CSR fil sedan importerar och hämtar ut en fil men när man ska skapa .p12 filen så behövs även .key filen som denna guide tar fram.
 
 ## Installera Open SSL på Windows
 
