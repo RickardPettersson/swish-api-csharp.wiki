@@ -59,6 +59,8 @@ Med hjälp av den publika nyckeln (.pem filen), swish.key samt lösenordet (swis
 
 `openssl pkcs12 -export -in swish.pem -inkey swish.key -out swish.p12`
 
+Du kommer få ange ett lösenord, det är det lösenordet som du sedan måste ha för att använda certifikatet så var noga med att spara lösenordet så du har det.
+
 ## Använda certifikatet
 
 Guiden ovan är generell för hur du hanterar certifikaten med GetSwish AB i Windows, hur du nu använder certifikatet beror nu helt och hållet på hur du gör anropen mot GetSwish AB´s API men om du vill använda koden som detta projekt/sida använder så får du ladda ner detta repository eller installera NuGet paketet i något projekt..
