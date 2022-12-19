@@ -6,7 +6,7 @@ För att kommunicera med GetSwish AB´s API för Swish för handel krävs det et
 
 ## Installera Open SSL på Windows
 
-Gå till https://slproweb.com/products/Win32OpenSSL.html, på den sidan hittar du en tabell med titlen "Download Win32 OpenSSL" och klicka på första länken i tabellen "Win32 OpenSSL vX.X.XX Light" och ladda ner filen och installera.
+Gå till https://slproweb.com/products/Win32OpenSSL.html, på den sidan hittar du en tabell med titlen "Download Win32/Win64 OpenSSL" och klicka på första länken i tabellen "Win32 OpenSSL v1.1.1s Light" och ladda ner MSI filen och installera.
 
 Öppna ett kommandofönster i katalogen för OpenSSL (default): c:\OpenSSL-Win32\bin
 
@@ -30,16 +30,17 @@ Skriv raden nedan och tryck enter och fyll i uppgifterna som behövs, se nedanf�
     `Locality Name (eg, city) []: Nyköping `
     `Organization Name (eg, company) [Internet Widgits Pty Ltd]: IT `
     `Organizational Unit Name (eg, section) []: IT `
-    `Common Name (e.g. server FQDN or YOUR name) []: www.somedomain.se `
+    `Common Name (e.g. server FQDN or YOUR name) []: 123XXXXXXX `
     `Email Address []: info@somedomain.se `
     `A challenge password []:  `
     `An optional company name []:`
 
+Common Name sätter du till ditt swish nummer: 123XXXXXXX
 Sätt inget lösenord.
 
 ## Ladda upp CSR till GetSwish AB
 
-Starta en webbläsare och surfa till: https://portal.swish.nu
+Starta en webbläsare och surfa till: https://comcert.getswish.net
 
 ### Logga in
 
